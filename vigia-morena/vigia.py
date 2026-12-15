@@ -91,7 +91,7 @@ def main():
     if os.path.exists(VISTOS):
         with open(VISTOS) as f:
             vistos = json.load(f)
-    primera_vez = not vistos
+    primera_vez = not os.path.exists(VISTOS)
     nuevos, fallas = [], 0
     for q in BUSQUEDAS:
         try:
@@ -118,6 +118,12 @@ def main():
     print(f"Notas nuevas que cumplen: {len(nuevos)}")
     for n in nuevos:
         print("-", n["titulo"])
+    if os.environ.get("PRUEBA") == "true":
+        nuevos = [{"id": "prueba", "titulo": "PRUEBA del vigía: así te llegará el aviso cuando Morena publique sobre Chiapas",
+                   "enlace": "https://news.google.com/search?q=Morena%20Chiapas%20coordinador&hl=es-419&gl=MX&ceid=MX:es-419",
+                   "fecha": "", "medio": "Vigía"}]
+        with open(SALIDA, "w") as f:
+            json.dump(nuevos, f, ensure_ascii=False)
     if nuevos:
         telegram(nuevos)
 
